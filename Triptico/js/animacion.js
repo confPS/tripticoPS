@@ -263,8 +263,8 @@
         izquierda.style.transform =
             `translateZ(2px) rotateY(${180 * estado.izquierda}deg)`;
 
-        hoja.style.transform =
-            `rotateX(10deg) rotateY(${estado.exterior ? 180 : 0}deg)`;
+        hoja.style.transform = 
+            `rotateX(0deg) rotateY(${estado.exterior ? 180 : 0}deg)`;
 
 
         sombras.derechaFrente.style.opacity =
