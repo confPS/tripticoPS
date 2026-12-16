@@ -1,0 +1,455 @@
+
+/* ========================================
+   CONFIGURACIÓN GENERAL
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fondo: #f5f5f5;
+    --panel: #ffffff;
+    --texto: #202020;
+    --texto-secundario: #666666;
+    --principal: #2563eb;
+    --borde: #dddddd;
+
+    --ancho-panel: 100%;
+    --alto-panel: 420px;
+    --zoom-enfoque: 1.12;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+======================================== */
+
+.contenedor {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+/* ========================================
+   VISOR DEL TRÍPTICO
+======================================== */
+
+.visor {
+    width: min(100%, calc(var(--alto-panel) * 15 / 7));
+    aspect-ratio: 15 / 7;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    perspective: 1500px;
+    overflow: hidden;
+
+    transition:
+        width 0.65s ease,
+        height 0.65s ease;
+}
+
+/* ========================================
+   MODO DE ENFOQUE
+======================================== */
+
+.visor.modo-enfoque {
+    width: min(
+        100%,
+        calc(var(--alto-panel) * 5 / 7 * var(--zoom-enfoque)),
+        max(180px, calc((100vh - 230px) * 5 / 7))
+    );
+
+    aspect-ratio: 5 / 7;
+}
+
+/* La cámara ahora ocupa tres veces el ancho del visor.
+   Cada panel tendrá el ancho completo del visor. */
+
+.visor.modo-enfoque .tfl-camera {
+    width: 300%;
+}
+
+/* ========================================
+   ESTRUCTURA DEL TRÍPTICO
+======================================== */
+
+.triptico {
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    transform-style: preserve-3d;
+    transform-origin: center center;
+
+    transition: transform 0.5s ease;
+}
+
+/* ========================================
+   PANELES
+======================================== */
+
+.panel {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    padding: 18px;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+
+    transition: box-shadow 0.3s ease;
+}
+
+/* ========================================
+   CONTENIDO DE LOS PANELES
+======================================== */
+
+.contenido-panel {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 14px;
+    text-align: center;
+
+    overflow-y: auto;
+}
+
+.contenido-panel h1 {
+    font-size: clamp(22px, 5vw, 36px);
+    line-height: 1.2;
+}
+
+.contenido-panel h2 {
+    font-size: clamp(17px, 4vw, 25px);
+}
+
+.contenido-panel p {
+    font-size: clamp(12px, 3vw, 16px);
+    line-height: 1.6;
+    color: var(--texto-secundario);
+}
+
+/* ========================================
+   TEXTO EN MODO DE ENFOQUE
+======================================== */
+
+.visor.modo-enfoque .contenido-panel h1 {
+    font-size: clamp(28px, 6vw, 42px);
+}
+
+.visor.modo-enfoque .contenido-panel h2 {
+    font-size: clamp(24px, 5vw, 32px);
+}
+
+.visor.modo-enfoque .contenido-panel p {
+    font-size: clamp(16px, 3.5vw, 20px);
+    line-height: 1.7;
+}
+
+/* ========================================
+   PORTADA
+======================================== */
+
+.portada {
+    background: var(--principal);
+    color: white;
+}
+
+.portada p {
+    color: #e5e7eb;
+}
+
+
+/* ========================================
+   CONTROLES
+======================================== */
+
+.controles {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 22px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    background: white;
+    color: var(--texto);
+
+    border: 1px solid var(--borde);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+#btnAbrir {
+    background: var(--principal);
+    color: white;
+    border-color: var(--principal);
+}
+
+/* ========================================
+   NAVEGACIÓN
+======================================== */
+
+.navegacion {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    margin-top: 60px;
+}
+
+.navegacion span {
+    min-width: 85px;
+
+    text-align: center;
+
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+.navegacion button {
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    font-size: 17px;
+
+    flex-shrink: 0;
+}
+
+/* ========================================
+   BOTÓN DE DESCARGA
+======================================== */
+
+.boton-descarga {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: var(--principal);
+    color: white;
+
+    text-decoration: none;
+
+    flex-shrink: 0;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.boton-descarga:hover {
+    background: #1d4ed8;
+    transform: scale(1.08);
+}
+
+.boton-descarga:active {
+    transform: scale(0.95);
+}
+
+.boton-descarga:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+    :root {
+        --alto-panel: 380px;
+    }
+
+    .contenedor {
+        padding: 12px;
+        gap: 18px;
+    }
+
+    .panel {
+        padding: 10px;
+    }
+
+    .controles {
+        gap: 7px;
+    }
+
+    .controles button {
+        flex: 1;
+        padding: 13px 8px;
+        font-size: 13px;
+    }
+
+    .navegacion {
+        gap: 10px;
+    }
+
+    .navegacion button,
+    .boton-descarga {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+
+    :root {
+        --alto-panel: 280px;
+    }
+
+    .contenedor {
+        gap: 12px;
+    }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .visor,
+    .tfl-camera {
+        transition: none !important;
+    }
+}
+
+/* ========================================
+   VISOR CON ENFOQUE DINÁMICO
+======================================== */
+
+.visor {
+    width: min(100%, calc(var(--alto-panel) * 15 / 7));
+    aspect-ratio: 15 / 7;
+    overflow: visible;
+    transition:
+        width 0.65s ease,
+        height 0.65s ease;
+}
+
+.contenedor {
+    overflow: visible;
+}
+
+
+/* Evitar que el contenido se deforme */
+
+.tfl-face {
+    overflow: hidden;
+}
+
+.tfl-camera {
+    will-change: transform;
+}
+
+
+/* ========================================
+   PANELES CON CONTENIDO PDF
+======================================== */
+
+.panel.pdf-activo {
+    padding: 0;
+    border: none;
+}
+
+.panel.pdf-activo .contenido-panel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    gap: 0;
+}
+
+
+/* ========================================
+   PANEL ACTIVO
+======================================== */
+
+.panel.panel-activo {
+    outline: 2px solid #2563eb;
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 2px rgba(37, 99, 235, 0.25);
+    transition: outline 0.3s ease, box-shadow 0.3s ease;
+}
