@@ -237,6 +237,11 @@
             );
         }
 
+        /* Eliminar sombras del reverso */
+         .tfl-face.back .tfl-shade {
+             display: none !important;
+         }
+
     `;
 
     document.head.appendChild(estilos);
